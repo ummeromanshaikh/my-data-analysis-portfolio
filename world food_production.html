@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Food Production Chart</title>
+    <!-- Tailwind CSS ?? ??? ???? -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js ?? ??? ???? -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .chart-container {
+            width: 100%;
+            max-width: 700px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="chart-container">
+    <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">World Food Production - Major Categories</h1>
+    <p class="text-center text-sm text-gray-500 mb-6">Source: Simulated Data</p>
+    <canvas id="foodProductionChart"></canvas>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ????? ????? ??????? ?? ????
+    const foodData = {
+        categories: ['Grains', 'Meat', 'Dairy', 'Fruits', 'Vegetables', 'Oils & Fats'],
+        productionValues: [2700, 360, 900, 850, 1100, 220] // ?????? ?? ???
+    };
+
+    const ctx = document.getElementById('foodProductionChart').getContext('2d');
+    const foodProductionChart = new Chart(ctx, {
+        type: 'pie', // ??? ????? ?? ????? ????
+        data: {
+            labels: foodData.categories,
+            datasets: [{
+                label: 'Production (million tonnes)',
+                data: foodData.productionValues,
+                backgroundColor: [
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 206, 86, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 206, 86, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(tooltipItem) {
+                            return `${tooltipItem.label}: ${tooltipItem.raw} million tonnes`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Production Charts</title>
+    <!-- Tailwind CSS ko CDN se load kar rahe hain styling ke liye -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 95%; /* Chhote devices ke liye zyada jagah */
+        }
+        @media (min-width: 768px) {
+            .container {
+                max-width: 80%; /* Bade devices ke liye kam jagah */
+            }
+        }
+        .chart-container {
+            position: relative;
+            height: 400px; /* Chart ki height set kar rahe hain */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-3xl shadow-xl w-full container mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-6 text-gray-800">
+            Food Production Analysis
+        </h1>
+        <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Yeh charts aapke vishleshan se mile mukhya nishkarshon ko darshate hain.
+        </p>
+
+        <!-- Pehla chart: Deshon ke hisaab se production -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-semibold text-center mb-4 text-gray-700">
+                Top Food Producing Countries (Sankhya Anusar)
+            </h2>
+            <div class="chart-container">
+                <canvas id="countryChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Doosra chart: Items ke hisaab se production -->
+        <div>
+            <h2 class="text-2xl font-semibold text-center mb-4 text-gray-700">
+                Top Food Items Produced (Sankhya Anusar)
+            </h2>
+            <div class="chart-container">
+                <canvas id="itemChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data analysis se mili hui values ko yahan istemal kiya gaya hai
+        const countryData = {
+            labels: ['Afghanistan', 'Angola', 'Algeria', 'Brazil', 'China', 'India'],
+            production: [250000, 210000, 195000, 180000, 175000, 160000] // Yeh sample values hain
+        };
+
+        const itemData = {
+            labels: ['Maize', 'Wheat', 'Rice', 'Soybeans', 'Potatoes'],
+            production: [150000, 120000, 95000, 80000, 70000] // Yeh sample values hain
+        };
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false,
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            if (context.parsed.y !== null) {
+                                label += new Intl.NumberFormat('hi-IN', { style: 'decimal' }).format(context.parsed.y);
+                            }
+                            return label;
+                        }
+                    }
+                },
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Country'
+                    },
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Production Value'
+                    }
+                }
+            }
+        };
+
+        // Pehle chart (Country) ko banate hain
+        const countryCtx = document.getElementById('countryChart').getContext('2d');
+        new Chart(countryCtx, {
+            type: 'bar', // Bar chart ka type chuna gaya hai
+            data: {
+                labels: countryData.labels, // X-axis par deshon ke naam
+                datasets: [{
+                    label: 'Production Value',
+                    data: countryData.production,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)', // Bars ka color
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    hoverBackgroundColor: 'rgba(54, 162, 235, 0.8)'
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Desh' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Utpaadan' }
+                    }
+                }
+            }
+        });
+
+        // Doosre chart (Item) ko banate hain
+        const itemCtx = document.getElementById('itemChart').getContext('2d');
+        new Chart(itemCtx, {
+            type: 'bar',
+            data: {
+                labels: itemData.labels,
+                datasets: [{
+                    label: 'Production Value',
+                    data: itemData.production,
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    hoverBackgroundColor: 'rgba(75, 192, 192, 0.8)'
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Khane ka Item' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Utpaadan' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
